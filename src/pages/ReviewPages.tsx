@@ -18,18 +18,18 @@ export function ReviewHome() {
     <div className="page">
       <header className="page-head">
         <h1>復習</h1>
-        <p className="lede">間違えた問題と、サービスの比較カードが、間隔を空けて戻ってきます。通勤中はカードからで足ります。</p>
+        <p className="lede">間違えた問題と、サービスの比較カードが、間隔を空けて戻ってきます。通勤中は、カードだけでも復習できます。</p>
       </header>
       <section className="jump">
         <Link to="/review/srs" className="jump-card">
           <span>今日の間隔反復</span>
           <strong>{due}</strong>
-          <em>期限が来た問題と、新しいカード（1 日 8 枚まで）。</em>
+          <em>期限が来た問題と、新しいカードです（1 日 8 枚まで）。</em>
         </Link>
         <Link to="/review/wrongs" className="jump-card">
           <span>間違い直し</span>
           <strong>{wrongs.length}</strong>
-          <em>直近の解答が不正解の問題です。</em>
+          <em>直近の解答が不正解だった問題です。</em>
         </Link>
       </section>
     </div>
@@ -51,10 +51,10 @@ export function WrongsPage() {
     <div className="page">
       <header className="page-head">
         <h1>間違い直し</h1>
-        <p className="lede">直近で間違えた問題です。解き直して当たると、間隔は広がります。また外すと、明日に戻ります。</p>
+        <p className="lede">直近で間違えた問題です。解き直して正解すると、次に出るまでの間隔が広がります。また間違えると、明日また出題されます。</p>
       </header>
       {ids.length === 0 ? (
-        <p className="empty">いま直し待ちの問題はありません。</p>
+        <p className="empty">いま解き直す問題はありません。</p>
       ) : (
         <>
           <button type="button" className="btn btn-primary" onClick={() => start(ids.slice(0, 20))}>
@@ -116,10 +116,10 @@ export function SrsPage() {
       <div className="page">
         <header className="page-head">
           <h1>今日の分はここまで</h1>
-          <p className="lede">期限の問題と、今日の新しいカードは見終わりました。明日また戻ります。</p>
+          <p className="lede">期限が来ていた問題と、今日の新しいカードはここまでです。明日また続きから復習できます。</p>
         </header>
         <Link className="btn" to="/review">
-          復習の入口へ
+          復習に戻る
         </Link>
       </div>
     )
@@ -146,11 +146,11 @@ export function SrsPage() {
     return (
       <div className="page">
         <p className="progress-line">
-          カード · 残り {left}
+          カード · 残り {left} 枚
           {card.domain === 'foundation' ? <DomainPill id="foundation" label="判断" /> : <DomainPill id={card.domain} label={DOMAIN_LABEL[card.domain]} />}
         </p>
         <button type="button" className="flash" onClick={() => setFlipped(true)}>
-          <span className="quiet">{flipped ? '裏面' : '表面 · タップで返す'}</span>
+          <span className="quiet">{flipped ? '裏面' : '表面 · タップして答えを見る'}</span>
           <strong>{flipped ? card.back : card.front}</strong>
         </button>
         {flipped && (
@@ -187,7 +187,7 @@ export function SrsPage() {
   return (
     <div className="page">
       <p className="progress-line">
-        間違えた問題 · 残り {left}
+        間違えた問題 · 残り {left} 問
         <DomainPill id={question.domain} label={DOMAIN_LABEL[question.domain]} />
       </p>
       <h1 className="stem">{question.stem}</h1>
